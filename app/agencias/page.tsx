@@ -18,6 +18,7 @@ import { AgenciasMachine } from "@/components/agencias/agencias-machine";
 import { AgenciasProof } from "@/components/agencias/agencias-proof";
 import { AgenciasEconomy } from "@/components/agencias/agencias-economy";
 import { AgenciasNextSteps } from "@/components/agencias/agencias-next-steps";
+import { RestaurantesSocialProof } from "@/components/restaurantes/restaurantes-social-proof";
 
 export const metadata: Metadata = {
   title: "Automatize para Agências | A máquina que atende 500 clientes com 5 pessoas",
@@ -94,6 +95,8 @@ export default function AgenciasPage() {
         <main>
           <AgenciasHero />
           <VslGate>
+            {/* mesma prova social da /implementacao e da /restaurantes (logos + depoimentos) */}
+            <RestaurantesSocialProof />
             <AgenciasOffer />
             <AgenciasMachine />
             <AgenciasProof />

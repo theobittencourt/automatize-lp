@@ -1,9 +1,10 @@
-import { Lock } from "lucide-react";
+import { ArrowRight, Lock } from "lucide-react";
 
 import { Reveal } from "@/components/landing/reveal";
 import { VturbPlayer } from "@/components/vsl/vturb-player";
-import { VslLockedOnly } from "@/components/vsl/vsl-gate";
-import { Container, Em } from "@/components/vsl/ui";
+import { OpenLeadModalButton } from "@/components/vsl/lead-modal";
+import { VslGate, VslLockedOnly } from "@/components/vsl/vsl-gate";
+import { Container, Em, Micro } from "@/components/vsl/ui";
 
 // VSL da página de agências (código enviado no WhatsApp)
 export const VSL_ID = "6b1adfae6623f12aa4764585";
@@ -67,6 +68,21 @@ export function AgenciasHero() {
             </p>
           </div>
         </VslLockedOnly>
+
+        {/* CTA abaixo da VSL, no padrão da /implementacao (aparece junto com a página) */}
+        <VslGate>
+          <Reveal delay={0.2} className="mt-8 flex flex-col items-center gap-4">
+            <OpenLeadModalButton>
+              Quero aplicar para a reunião
+              <ArrowRight className="size-4 shrink-0" />
+            </OpenLeadModalButton>
+            <Micro>Aplicação, não compra · reunião direta · primeira turma</Micro>
+            <p className="mt-2 flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1 text-[13.5px] text-[#9c9caa]">
+              <span aria-hidden className="tracking-[2px] text-[#ffc94d]">★★★★★</span>
+              Mais de 500 clientes ativos rodando na máquina
+            </p>
+          </Reveal>
+        </VslGate>
       </Container>
     </section>
   );
