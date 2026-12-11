@@ -78,7 +78,7 @@ const FAQ = [
 
 // Página de VSL para restaurantes (copy: "Copy Pagina VSL - Automatize").
 // Todo CTA abre o mesmo pop-up de cadastro. Tudo abaixo da VSL fica escondido
-// até o vídeo chegar em 5:30 (VslGate).
+// até o vídeo chegar em 3:30 (VslGate).
 export default function ImplementacaoPage() {
   return (
     <VslGateProvider videoId={VSL_ID} delaySeconds={VSL_UNLOCK_SECONDS}>

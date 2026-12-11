@@ -8,8 +8,8 @@ import { Container, Em, Micro } from "@/components/vsl/ui";
 
 // VSL da página de restaurantes (código no Docs da copy)
 export const VSL_ID = "6b1aba75cf342520c2fd4612";
-// o resto da página aparece quando o vídeo chega em 5:30
-export const VSL_UNLOCK_SECONDS = 5 * 60 + 30;
+// o resto da página aparece quando o vídeo chega em 3:30
+export const VSL_UNLOCK_SECONDS = 3 * 60 + 30;
 
 // Seção 01 · hero + VSL
 export function ImplementacaoHero() {

@@ -40,7 +40,7 @@ export function VslTopbar({ items }: { items: string[] }) {
 }
 
 // ---------------------------------------------------------------------------
-// Header fixo. Links e botão levam ao conteúdo que só libera aos 5:30 da VSL,
+// Header fixo. Links e botão levam ao conteúdo que só libera quando a VSL chega no tempo da trava,
 // então ficam escondidos até lá.
 
 export function VslHeader({
