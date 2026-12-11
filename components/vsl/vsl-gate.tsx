@@ -93,10 +93,3 @@ export function VslGate({ children }: { children: React.ReactNode }) {
   const revealed = useVslRevealed();
   return <div hidden={!revealed}>{children}</div>;
 }
-
-// O contrário do VslGate: só aparece enquanto a página está travada
-// (ex.: o aviso "página completa liberada aos 5:30").
-export function VslLockedOnly({ children }: { children: React.ReactNode }) {
-  const revealed = useVslRevealed();
-  return <div hidden={revealed}>{children}</div>;
-}

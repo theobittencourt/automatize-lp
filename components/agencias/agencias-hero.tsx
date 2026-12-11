@@ -1,9 +1,9 @@
-import { ArrowRight, Lock } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { Reveal } from "@/components/landing/reveal";
 import { VturbPlayer } from "@/components/vsl/vturb-player";
 import { OpenLeadModalButton } from "@/components/vsl/lead-modal";
-import { VslGate, VslLockedOnly } from "@/components/vsl/vsl-gate";
+import { VslGate } from "@/components/vsl/vsl-gate";
 import { Container, Em, Micro } from "@/components/vsl/ui";
 
 // VSL da página de agências (código enviado no WhatsApp)
@@ -54,20 +54,6 @@ export function AgenciasHero() {
             economia que ela gera na sua operação.
           </p>
         </Reveal>
-
-        {/* aviso que some quando a página libera */}
-        <VslLockedOnly>
-          <div className="mt-6 flex flex-col items-center gap-3">
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-[13px] text-[#c9c9d4]">
-              <Lock aria-hidden className="size-3.5 text-[#a685ff]" />
-              Página completa liberada aos <b className="font-semibold text-white">5:30</b>
-            </p>
-            <p className="max-w-[460px] text-[13px] leading-relaxed text-[#8f8fa0]">
-              A oferta, os ativos e a conta da agência abrem quando você chega na parte
-              da oferta do vídeo.
-            </p>
-          </div>
-        </VslLockedOnly>
 
         {/* CTA abaixo da VSL, no padrão da /implementacao (aparece junto com a página) */}
         <VslGate>
