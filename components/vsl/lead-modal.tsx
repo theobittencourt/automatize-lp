@@ -52,6 +52,27 @@ export function LeadModalProvider({
   );
 }
 
+// Venda direta: não tem formulário, o mesmo botão leva ao checkout. Leva junto
+// os parâmetros da página (utm_source etc.) para a venda ficar atribuída ao
+// anúncio. Um href "#id" só rola até a seção (útil enquanto não há checkout).
+export function CheckoutProvider({ href, children }: { href: string; children: React.ReactNode }) {
+  const go = useCallback(() => {
+    if (href.startsWith("#")) {
+      document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    const url = new URL(href, window.location.href);
+    new URLSearchParams(window.location.search).forEach((value, key) => {
+      if (!url.searchParams.has(key)) url.searchParams.set(key, value);
+    });
+    window.location.assign(url.toString());
+  }, [href]);
+
+  return <LeadModalContext.Provider value={go}>{children}</LeadModalContext.Provider>;
+}
+
+// Botão de CTA da página: abre o pop-up de cadastro ou, na venda direta, vai
+// para o checkout (depende do provider em volta).
 export function OpenLeadModalButton({
   children,
   className,

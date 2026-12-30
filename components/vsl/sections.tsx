@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Check, Minus } from "lucide-react";
+import { ArrowRight, Check, Minus, X } from "lucide-react";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Reveal } from "@/components/landing/reveal";
@@ -8,7 +8,7 @@ import { VslGate } from "@/components/vsl/vsl-gate";
 import { Container, SectionTitle, ctaClass } from "@/components/vsl/ui";
 import { cn } from "@/lib/utils";
 
-// Blocos que se repetem nas páginas de VSL (/implementacao e /agencias).
+// Blocos que se repetem nas páginas de VSL (/implementacao, /agencias e /venda-direta).
 // Cada página passa só o texto.
 
 // ---------------------------------------------------------------------------
@@ -140,6 +140,125 @@ export function VslFit({
             </article>
           </Reveal>
         </div>
+      </Container>
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Comparativo: tabela no desktop, um card por coluna empilhado no mobile.
+// A coluna `ours` (a Automatize) vem destacada e com check; as outras com X.
+
+function CompareMark({ ours }: { ours: boolean }) {
+  return ours ? (
+    <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-[#00bb7f]" />
+  ) : (
+    <X aria-hidden className="mt-0.5 size-4 shrink-0 text-[#ff6b6b]" />
+  );
+}
+
+export function VslCompare({
+  id,
+  eyebrow,
+  title,
+  columns,
+  rows,
+  ours,
+  children,
+}: {
+  id?: string;
+  eyebrow: string;
+  title: React.ReactNode;
+  columns: readonly string[];
+  rows: { label: string; values: string[] }[];
+  // índice da coluna da Automatize
+  ours: number;
+  // fecho opcional abaixo da tabela
+  children?: React.ReactNode;
+}) {
+  return (
+    <section id={id} className="scroll-mt-20 bg-[#08080a] py-20 sm:py-[6.875rem]">
+      <Container>
+        <Reveal>
+          <SectionTitle eyebrow={eyebrow} title={title} />
+        </Reveal>
+
+        {/* desktop */}
+        <Reveal className="mt-14 hidden md:block">
+          <table className="w-full table-fixed overflow-hidden rounded-[22px] border border-white/[0.08] bg-[#0d0d12] text-left [border-collapse:separate] [border-spacing:0]">
+            <thead>
+              <tr className="text-xs font-semibold uppercase tracking-[0.12em]">
+                <th className="w-[24%] bg-[#111117] px-6 py-5" />
+                {columns.map((col, i) => (
+                  <th
+                    key={col}
+                    scope="col"
+                    className={cn(
+                      "px-6 py-5",
+                      i === ours ? "w-[28%] bg-[#2a287a]/70 text-white" : "bg-[#111117] text-[#9a9aab]",
+                    )}
+                  >
+                    {col}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row.label}>
+                  <th scope="row" className="border-t border-white/[0.08] px-6 py-5 text-[15px] font-semibold text-white">
+                    {row.label}
+                  </th>
+                  {row.values.map((v, i) => (
+                    <td
+                      key={i}
+                      className={cn(
+                        "border-t border-white/[0.08] px-6 py-5 align-top text-[15px]",
+                        i === ours ? "bg-[#4f4ebc]/20 font-medium text-white" : "text-[#c5c5d2]",
+                      )}
+                    >
+                      <span className="flex gap-2.5">
+                        <CompareMark ours={i === ours} />
+                        {v}
+                      </span>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Reveal>
+
+        {/* mobile */}
+        <div className="mt-10 flex flex-col gap-4 md:hidden">
+          {columns.map((col, c) => (
+            <Reveal key={col}>
+              <article
+                className={cn(
+                  "rounded-[20px] border p-6",
+                  c === ours ? "border-[#8587ff]/50 bg-[#4f4ebc]/20" : "border-white/[0.08] bg-[#0d0d12]",
+                )}
+              >
+                <h3 className={cn("mb-4 text-sm font-semibold uppercase tracking-[0.12em]", c === ours ? "text-white" : "text-[#9a9aab]")}>
+                  {col}
+                </h3>
+                <dl className="flex flex-col gap-3.5">
+                  {rows.map((row) => (
+                    <div key={row.label}>
+                      <dt className="text-xs text-[#8f8fa0]">{row.label}</dt>
+                      <dd className="mt-1 flex gap-2 text-[15px] text-[#e0e0ea]">
+                        <CompareMark ours={c === ours} />
+                        {row.values[c]}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+
+        {children}
       </Container>
     </section>
   );

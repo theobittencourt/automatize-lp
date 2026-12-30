@@ -16,7 +16,9 @@ type Player = HTMLElement & {
   displayHiddenElements?: (seconds: number, selectors: string[], options?: { persist?: boolean }) => void;
 };
 
-const VslGateContext = createContext(false);
+// Fora de um VslGateProvider não há trava: tudo aparece (ex.: página com a VSL
+// ainda sem id).
+const VslGateContext = createContext(true);
 
 export function useVslRevealed() {
   return useContext(VslGateContext);

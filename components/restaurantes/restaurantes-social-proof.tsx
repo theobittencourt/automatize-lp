@@ -23,8 +23,25 @@ const TESTIMONIALS = [
 ];
 
 // Mesma seção de prova social da /black, trocando a grade de 3 vídeos por um
-// carrossel com todos os depoimentos.
-export function RestaurantesSocialProof() {
+// carrossel com todos os depoimentos. Título e texto podem ser trocados por
+// página (ex.: /venda-direta, que não fala só com restaurante).
+export function RestaurantesSocialProof({
+  title = (
+    <>
+      Mais de <Highlight>500 restaurantes</Highlight> confiam na Automatize
+    </>
+  ),
+  text = (
+    <>
+      Eles também pagavam caro por serviços de marketing amadores que não
+      geravam resultados. Hoje conseguem <Highlight>+pedidos</Highlight> e{" "}
+      <Highlight>+lucro</Highlight>, pagando muito menos.
+    </>
+  ),
+}: {
+  title?: React.ReactNode;
+  text?: React.ReactNode;
+}) {
   return (
     <section
       id="depoimentos"
@@ -36,9 +53,7 @@ export function RestaurantesSocialProof() {
       />
       <div className="mx-auto flex max-w-5xl flex-col items-center gap-10 px-4 py-16 sm:py-24">
         <Reveal>
-          <h2 className="text-center font-body text-2xl font-bold sm:text-4xl">
-            Mais de <Highlight>500 restaurantes</Highlight> confiam na Automatize
-          </h2>
+          <h2 className="text-center font-body text-2xl font-bold sm:text-4xl">{title}</h2>
         </Reveal>
 
         {/* min-w-0 + w-full: sem isso o conteúdo largo estica a coluna flex */}
@@ -49,11 +64,7 @@ export function RestaurantesSocialProof() {
         </div>
 
         <Reveal delay={0.1}>
-          <p className="mx-auto max-w-2xl text-center font-body text-xl leading-snug">
-            Eles também pagavam caro por serviços de marketing amadores que não
-            geravam resultados. Hoje conseguem <Highlight>+pedidos</Highlight> e{" "}
-            <Highlight>+lucro</Highlight>, pagando muito menos.
-          </p>
+          <p className="mx-auto max-w-2xl text-center font-body text-xl leading-snug">{text}</p>
         </Reveal>
 
         <Reveal delay={0.15} className="w-full min-w-0">
