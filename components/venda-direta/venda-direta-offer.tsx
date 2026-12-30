@@ -148,12 +148,15 @@ export function VendaDiretaFounder() {
           </dl>
         </Reveal>
 
-        {/* TODO: foto do Arthur (não veio no Drive). Por enquanto, só o fundo, e
-            só no desktop (no celular seria um quadro vazio). */}
-        <Reveal delay={0.08} className="hidden lg:block">
-          <div
-            aria-hidden
-            className="aspect-[4/5] w-full rounded-[28px] border border-white/[0.08] bg-[radial-gradient(circle_at_70%_30%,rgba(166,133,255,.35),transparent_60%),radial-gradient(#ffffff14_1px,transparent_1px)] bg-[length:auto,18px_18px] lg:aspect-square"
+        <Reveal delay={0.08}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/venda-direta/arthur-padrao.webp"
+            alt="Arthur Padrão"
+            loading="lazy"
+            width={769}
+            height={1025}
+            className="mx-auto aspect-[3/4] w-full max-w-[460px] rounded-[28px] border border-white/[0.08] object-cover shadow-[0_40px_100px_rgba(0,0,0,0.6),0_0_80px_rgba(79,78,188,0.2)]"
           />
         </Reveal>
       </Container>

@@ -1,17 +1,15 @@
-import { Play } from "lucide-react";
-
 import { Reveal } from "@/components/landing/reveal";
 import { VturbPlayer } from "@/components/vsl/vturb-player";
 import { VslGate } from "@/components/vsl/vsl-gate";
 import { Container, Em } from "@/components/vsl/ui";
-import { BuyButton, TrustRow } from "@/components/venda-direta/ui";
+import { TrustRow } from "@/components/venda-direta/ui";
 
-// TODO: id da VSL (vertical) na ConverteAI. Sem id, aparece um espaço
-// reservado no lugar do player e a página fica sem trava.
-export const VSL_ID: string | null = null;
-// TODO: tempo (em segundos) em que o resto da página libera, ex.: 3 * 60 + 30.
-// null = sem trava, mesmo com a VSL.
-export const VSL_UNLOCK_SECONDS: number | null = null;
+// VSL vertical da venda direta (ConverteAI)
+export const VSL_ID = "6b356517cdda50f58a00c79e";
+// o resto da página (a oferta) abre aos 17:37, no pitch. O botão de compra
+// desse momento é o da própria VTurb, que aparece no player no mesmo tempo:
+// por isso não tem botão nosso logo abaixo do vídeo.
+export const VSL_UNLOCK_SECONDS = 17 * 60 + 37;
 
 const ZEROS = [
   { label: "assinatura" },
@@ -54,15 +52,7 @@ export function VendaDiretaHero() {
         {/* VSL vertical: mais estreita que as das outras páginas */}
         <Reveal delay={0.15} className="mx-auto mt-10 max-w-[400px] sm:mt-11">
           <div className="overflow-hidden rounded-3xl border border-white/[0.14] bg-[#0d0d12] shadow-[0_40px_90px_rgba(0,0,0,0.6),0_0_90px_rgba(79,78,188,0.25)]">
-            {VSL_ID ? (
-              <VturbPlayer videoId={VSL_ID} />
-            ) : (
-              <div className="grid aspect-[9/16] place-items-center bg-[radial-gradient(circle_at_50%_40%,rgba(79,78,188,.35),transparent_70%)]">
-                <span className="grid size-14 place-items-center rounded-full border border-white/20 text-white/80">
-                  <Play aria-hidden className="ml-0.5 size-5" />
-                </span>
-              </div>
-            )}
+            <VturbPlayer videoId={VSL_ID} vertical />
           </div>
           <p className="mx-auto mt-4 text-sm leading-normal text-[#9c9caa] sm:text-[15px]">
             Aperte o play e veja a agência entregando.
@@ -82,7 +72,6 @@ export function VendaDiretaHero() {
                 </li>
               ))}
             </ul>
-            <BuyButton />
             <TrustRow />
           </Reveal>
         </VslGate>

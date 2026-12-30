@@ -99,8 +99,8 @@ const FAQ = [
 ];
 
 // Página de venda direta (protótipo: Drive "Automatize_Pagina_AgencyMachine").
-// Todo CTA vai para o checkout. Se a VSL tiver trava (VSL_ID e
-// VSL_UNLOCK_SECONDS), tudo dentro de <VslGate> só aparece no tempo dela.
+// Todo CTA vai para o checkout. Tudo dentro de <VslGate> só aparece quando a
+// VSL chega aos 17:37 (VSL_UNLOCK_SECONDS).
 export default function VendaDiretaPage() {
   const page = (
     <CheckoutProvider href={CHECKOUT_URL}>
@@ -175,8 +175,6 @@ export default function VendaDiretaPage() {
     </CheckoutProvider>
   );
 
-  // sem VSL (ou sem tempo de trava) a página aparece inteira
-  if (!VSL_ID || VSL_UNLOCK_SECONDS === null) return page;
   return (
     <VslGateProvider videoId={VSL_ID} delaySeconds={VSL_UNLOCK_SECONDS}>
       {page}
