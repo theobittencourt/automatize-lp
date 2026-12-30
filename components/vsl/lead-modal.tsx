@@ -63,7 +63,8 @@ export function CheckoutProvider({ href, children }: { href: string; children: R
     }
     const url = new URL(href, window.location.href);
     new URLSearchParams(window.location.search).forEach((value, key) => {
-      if (!url.searchParams.has(key)) url.searchParams.set(key, value);
+      // "vsl" é só o atalho de teste da trava (?vsl=liberada), não vai pro checkout
+      if (key !== "vsl" && !url.searchParams.has(key)) url.searchParams.set(key, value);
     });
     window.location.assign(url.toString());
   }, [href]);

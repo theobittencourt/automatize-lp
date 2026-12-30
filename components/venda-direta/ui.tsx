@@ -7,8 +7,9 @@ import { cn } from "@/lib/utils";
 
 // Peças repetidas na /venda-direta. O resto do visual vem de components/vsl.
 
-// TODO: link do checkout. Enquanto não houver, os botões rolam até a oferta.
-export const CHECKOUT_URL = "#oferta";
+// Checkout da Hubla. O CheckoutProvider leva junto os parâmetros da página
+// (utm_source etc.) para a venda ficar atribuída ao anúncio.
+export const CHECKOUT_URL = "https://pay.hub.la/7drumR6hhFCf8fbuMw34";
 
 export const CTA_LABEL = "Quero a minha agência";
 
