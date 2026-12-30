@@ -66,6 +66,14 @@ export function CheckoutProvider({ href, children }: { href: string; children: R
       // "vsl" é só o atalho de teste da trava (?vsl=liberada), não vai pro checkout
       if (key !== "vsl" && !url.searchParams.has(key)) url.searchParams.set(key, value);
     });
+    // Pixel da Meta (se a página tiver): avisa que o lead foi para o checkout e
+    // espera um instante para o evento sair antes de trocar de página.
+    const fbq = (window as Window & { fbq?: (...args: unknown[]) => void }).fbq;
+    if (typeof fbq === "function") {
+      fbq("track", "InitiateCheckout");
+      window.setTimeout(() => window.location.assign(url.toString()), 300);
+      return;
+    }
     window.location.assign(url.toString());
   }, [href]);
 
