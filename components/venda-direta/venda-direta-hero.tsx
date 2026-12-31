@@ -3,6 +3,7 @@ import { VturbPlayer } from "@/components/vsl/vturb-player";
 import { VslGate } from "@/components/vsl/vsl-gate";
 import { Container, Em } from "@/components/vsl/ui";
 import { TrustRow } from "@/components/venda-direta/ui";
+import { BRAND_NAME } from "@/components/venda-direta/brand";
 
 // VSL vertical da venda direta (ConverteAI)
 export const VSL_ID = "6b356517cdda50f58a00c79e";
@@ -31,7 +32,7 @@ export function VendaDiretaHero() {
         <Reveal>
           <p className="inline-flex items-center gap-2.5 rounded-full border border-[#8587ff]/35 bg-[#4f4ebc]/15 px-3.5 py-2 text-xs tracking-[0.04em] text-[#cfcfff]">
             <span aria-hidden className="size-[7px] rounded-full bg-[#00bb7f] shadow-[0_0_10px_#00bb7f]" />
-            Esta página foi feita pela Automatize, pelo WhatsApp.
+            Esta página foi feita pela {BRAND_NAME}, pelo WhatsApp.
             <b className="font-semibold text-white">Levou 12 minutos.</b>
           </p>
         </Reveal>

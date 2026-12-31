@@ -7,6 +7,7 @@ import { Em } from "@/components/vsl/ui";
 import { VslCompare, VslFaq, VslFooter, VslHeader, VslTopbar } from "@/components/vsl/sections";
 import { RestaurantesSocialProof } from "@/components/restaurantes/restaurantes-social-proof";
 import { CHECKOUT_URL, CTA_LABEL } from "@/components/venda-direta/ui";
+import { AgenciaPorComandoLogo } from "@/components/venda-direta/brand";
 import { VendaDiretaHero, VSL_ID, VSL_UNLOCK_SECONDS } from "@/components/venda-direta/venda-direta-hero";
 import { VendaDiretaDeliveries } from "@/components/venda-direta/venda-direta-deliveries";
 import {
@@ -114,6 +115,7 @@ export default function VendaDiretaPage() {
         ]}
         ctaShort="Quero"
         ctaLong={CTA_LABEL}
+        logo={<AgenciaPorComandoLogo />}
       />
       <main>
         <VendaDiretaHero />

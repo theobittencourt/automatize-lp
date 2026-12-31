@@ -41,23 +41,28 @@ export function VslTopbar({ items }: { items: string[] }) {
 
 // ---------------------------------------------------------------------------
 // Header fixo. Links e botão levam ao conteúdo que só libera quando a VSL chega no tempo da trava,
-// então ficam escondidos até lá.
+// então ficam escondidos até lá. `logo` troca o logo da Automatize (ex.: a marca
+// da campanha na /venda-direta); sem ele, fica o da Automatize.
 
 export function VslHeader({
   nav,
   ctaShort,
   ctaLong,
+  logo,
 }: {
   nav: { label: string; href: string }[];
   ctaShort: string;
   ctaLong: string;
+  logo?: React.ReactNode;
 }) {
   return (
     <header className="sticky top-0 z-40 border-b border-white/5 bg-[#08080a]/70 backdrop-blur-[14px]">
       <Container className="flex h-[70px] items-center justify-between gap-4">
         <Link href="/" className="shrink-0">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/logo-footer-trimmed.png" alt="Automatize" className="h-6 w-auto" />
+          {logo ?? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src="/images/logo-footer-trimmed.png" alt="Automatize" className="h-6 w-auto" />
+          )}
         </Link>
 
         <VslGate>
